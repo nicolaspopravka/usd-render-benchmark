@@ -1,0 +1,5 @@
+
+# Local rerun metadata and separate contribution outputs
+/local-runs/
+
+/tools/__pycache__/*.pyc
