@@ -13,13 +13,13 @@ This is an independent community project. It is not ASWF or OpenUSD
 certification, and it is not a renderer performance ranking.
 
 > [!NOTE]
-> **Results snapshot — 2026-10-20; build status updated 2026-10-20**
+> **Results snapshot — 2026-12-27; build status updated 2026-12-26**
 >
 > - **New annual runs:** CY2023, CY2024 and CY2025 each run GL/Storm, MoonRay
 >   and Cycles against one OpenUSD installation in one runnable image. Each
 >   snapshot retains eight images across three scenes. CY2026 and CY2027
 >   add Storm and Cycles results, with six images each.
->   MoonRay remains unavailable for these two years.
+>   Separate patched MoonRay 2026.51.0 runs produced three images per year.
 > - **Published:** 15/15 OpenUSD delivery-path results; five annual Cycles
 >   results covering CY2023-CY2027 with patched CY2026/CY2027 follow-ups,
 >   including a four-scene patched CY2027 run; the MoonRay CY2025 result
@@ -84,6 +84,11 @@ supplies the benchmark configuration and retains its outputs.
 | [CY2026](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2026) | 26.03 | Storm, Cycles 5.4.0 dev | 6 across McUsd, OpenChessSet and ALab |
 | [CY2027](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2027) | 26.08 | Storm, Cycles 5.4.0 dev | 6 across McUsd, OpenChessSet and ALab |
 
+Separate MoonRay runs for [CY2026](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2026-moonray-only) and [CY2027](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2027-moonray-only)
+use [patched OpenMoonRay 2026.51.0](https://github.com/nicolaspopravka/openmoonray/tree/v2026.51.0-usd26).
+Both produced images for McUsd, OpenChessSet and ALab. McUsd shows dark
+blocks and OpenChessSet shows magenta pieces.
+
 Each run README includes a render sheet, configuration and links to its
 summary, images and logs. Shared Docker instructions are in the [running guide](docs/RUNNING.md).
 Success means exit 0; nonzero exits are failures. Image presence and appearance
@@ -124,11 +129,11 @@ published annual results or establish volume-rendering correctness.
 | Environment | GL/Storm | MoonRay | Cycles |
 | --- | --- | --- | --- |
 | CY2023–CY2025 | Included in the annual runs | Included in the annual runs | Included in the annual runs |
-| CY2026–CY2027 | Included in the annual runs | Tested build blocked by OpenUSD API changes and other integration failures ([#48](https://github.com/nicolaspopravka/usd-render-benchmark/issues/48)) | Main + PRs results published; released-tag build failures tracked in [#50](https://github.com/nicolaspopravka/usd-render-benchmark/issues/50) |
+| CY2026–CY2027 | Included in the annual runs | Separate patched runs above. Earlier build failures ([#48](https://github.com/nicolaspopravka/usd-render-benchmark/issues/48)) | Main + PRs results published; released-tag build failures tracked in [#50](https://github.com/nicolaspopravka/usd-render-benchmark/issues/50) |
 
 Earlier CY2026/CY2027 Cycles results on different images remain linked below.
-The new runs do not establish released Cycles support or MoonRay coverage
-for these years.
+The CY2026 and CY2027 annual runs use development builds of Cycles.
+The separate MoonRay results apply only to the patched builds.
 
 Embree remains useful as an example delegate and has its own historical results.
 It is not included in these three annual runs. Its Embree 3/4 packaging mismatch
@@ -166,7 +171,7 @@ result README when comparing them.
 | Delegate | Published results | Current state |
 | --- | --- | --- |
 | Cycles | **Annual environments:** [CY2023–CY2025](#aswf-environments-by-year). **Earlier published partial:** [CY2023](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2023-cycles-only) · [CY2024](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2024-cycles-only) · [CY2025](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2025-cycles-only) · [CY2026](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2026-cycles-only) · [CY2027](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2027-cycles-only) — two of four scenes produce images on each released stack. | **Follow-up:** the patched [CY2026 run](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2026-cycles-only) adds an OpenChessSet image after the merged empty-material fix. The patched [CY2027 run](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2027-cycles-only) completes all four renderer processes, including Moana after deferred geometry deletion; its images retain material, texture, and exposure limitations. The changes are merged into Cycles `main` through [PR #78](https://projects.blender.org/blender/cycles/pulls/78), with UDIM discovery tracked separately in [#77](https://projects.blender.org/blender/cycles/issues/77). OptiX-enabled [CY2026](https://github.com/nicolaspopravka/aswf-docker/actions/runs/32348492265) and [CY2027](https://github.com/nicolaspopravka/aswf-docker/actions/runs/32348492179) images are built, but GPU rendering is not yet established. |
-| MoonRay | **Annual environments:** [CY2023–CY2025](#aswf-environments-by-year). **Earlier published partial:** [CY2025 — three benchmark images, zero clean exits; Moana not run](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2025-moonray-only) · [tiled-texture and smooth-ALab follow-up](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2025-moonray-only) | **Follow-up:** MaterialX BSDF support remains limited ([#24](https://github.com/nicolaspopravka/usd-render-benchmark/issues/24)); refinement-zero smoothing and missing light-link handling are in hdMoonray [#11](https://github.com/OpenMoonRay/hdMoonray/pull/11) and [#12](https://github.com/OpenMoonRay/hdMoonray/pull/12). An [XPU-capable image](https://github.com/nicolaspopravka/aswf-docker/commit/e49bf97aecc71b12ef7bb3eff7841b3acbf0b2b5) exists, but automatic mode used the vector path for these scenes; that historical run does not establish XPU use. The newer [CY2025 environment](#aswf-environments-by-year) includes GPU support and separate device probes. |
+| MoonRay | **Annual environments:** [CY2023–CY2025](#aswf-environments-by-year). **Patched MoonRay 2026.51.0:** [CY2026](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2026-moonray-only) and [CY2027](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2027-moonray-only). **Earlier published partial:** [CY2025 — three benchmark images, zero clean exits; Moana not run](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2025-moonray-only) · [tiled-texture and smooth-ALab follow-up](https://github.com/nicolaspopravka/usd-render-benchmark/tree/test/cy2025-moonray-only) | **Follow-up:** MaterialX BSDF support remains limited ([#24](https://github.com/nicolaspopravka/usd-render-benchmark/issues/24)); refinement-zero smoothing and missing light-link handling are in hdMoonray [#11](https://github.com/OpenMoonRay/hdMoonray/pull/11) and [#12](https://github.com/OpenMoonRay/hdMoonray/pull/12). An [XPU-capable image](https://github.com/nicolaspopravka/aswf-docker/commit/e49bf97aecc71b12ef7bb3eff7841b3acbf0b2b5) exists, but automatic mode used the vector path for these scenes; that historical run does not establish XPU use. The newer [CY2025 environment](#aswf-environments-by-year) includes GPU support and separate device probes. |
 | Embree | **Published partial:** [CY2023](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2023-embree-only) · [CY2024](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2024-embree-only) · [CY2025](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2025-embree-only) · [CY2026](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2026-embree-only) · [CY2027](https://github.com/nicolaspopravka/usd-render-benchmark/tree/aswf/cy2027-embree-only) — four scenes per stack using ASWF bases plus the documented Embree builds (3.2.2 / 4.3.3); CY2027 renders after the move to OpenUSD 26.08. | **Findings:** [GH #37](https://github.com/nicolaspopravka/usd-render-benchmark/issues/37) CY2027 infeasibility was lifted by OpenUSD 26.08; [GH #38](https://github.com/nicolaspopravka/usd-render-benchmark/issues/38) CY2026 texture-read failure; [GH #39](https://github.com/nicolaspopravka/usd-render-benchmark/issues/39) black ALab entry — root cause confirmed (AO collapse in enclosed interiors) and closed, with two CY2027 variants published; [GH #40](https://github.com/nicolaspopravka/usd-render-benchmark/issues/40) adapter warnings; [GH #41](https://github.com/nicolaspopravka/usd-render-benchmark/issues/41) dome-light texture. |
 
 Modern Karma, RenderMan, and Arnold coverage is **not scheduled**. The
